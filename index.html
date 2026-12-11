@@ -720,6 +720,8 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch
 /* ---------- materi on/off ---------- */
 const MAT=[["latihan","Latihan berpikir bersuara di S0",true],["konfig","T3: centang konfigurasi (jarak render, kepekatan, oklusi)",true],["kejadian","Catatan kejadian",true],["perhatian","Perhatian peserta (angkat pandangan)",false],["persona","Permainan peran / kartu persona T9",false],["key","Kunci jawaban + Cocok/Tidak",false],...TASKS.map(t=>["task-"+t[0],t[0]+" "+t[1],true])];
 let MON={};MAT.forEach(m=>MON[m[0]]=m[2]);try{const old=JSON.parse(localStorage.getItem("pix2land-materi"))||{};if(!old._tv){const o={};for(const k in old){const m=k.match(/^task-(T\d+)$/);o[m&&MAPOLD[m[1]]?"task-"+MAPOLD[m[1]]:k]=old[k]}o._tv=2;Object.assign(MON,o)}else Object.assign(MON,old)}catch(e){}MON._tv=2;
+/* T10 Perizinan dimatikan bawaan (sekali per perangkat; bisa dinyalakan lagi) */
+if(MON._t10off!==1){MON["task-T10"]=false;MON._t10off=1;try{localStorage.setItem("pix2land-materi",JSON.stringify(MON))}catch(e){}}
 const on=k=>MON[k]!==false;
 function applyM(){$$("[data-m]").forEach(el=>{const off=el.dataset.m.split(" ").some(k=>!on(k));if(off)el.setAttribute("data-off","x");else el.removeAttribute("data-off")});
   $("#materi").innerHTML=MAT.map(([k,l])=>`<button type="button" data-mat="${k}" class="${on(k)?"on":""}">${l}</button>`).join("");
