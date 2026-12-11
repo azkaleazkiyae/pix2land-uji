@@ -1,4 +1,4 @@
-const CACHE="pix2land-uji-v10";
+const CACHE="pix2land-uji-v11";
 const FILES=["./","./index.html","./manifest.webmanifest","./icon-180.png","./icon-192.png","./icon-512.png","./jspdf.umd.min.js","./jspdf.plugin.autotable.min.js"];
 // file yang tidak ada tidak menggagalkan pemasangan
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(FILES.map(f=>c.add(f).catch(()=>null)))).then(()=>self.skipWaiting()))});
