@@ -17,7 +17,8 @@
    PICTURE: tabel hasil tugas itu sendiri, dengan stopwatch dan tombol kode besar.
    COLOUR and TYPE: kertas putih, tinta biru-hitam, aksen kuning patok ukur; Public Sans.
    LAYOUT: satu kolom bernomor sesuai urutan pengisian; bilah atas lengket untuk sesi dan langkah. */
-:root{color-scheme:light dark;--bg:light-dark(#eef0ec,#14171a);--paper:light-dark(#ffffff,#1d2126);--ink:light-dark(#16202b,#e8ecef);--mute:light-dark(#5b6673,#9aa6b2);--line:light-dark(#d5dad3,#343b43);--acc:light-dark(#f2c200,#f2c200);--accInk:#1b1600;--blue:light-dark(#1f4e8c,#8db7ee);--soft:light-dark(#f5f6f2,#252a30);--ok:light-dark(#1d7a46,#6fd39b);--bad:light-dark(#b3261e,#ff8a80)}
+:root{color-scheme:light dark;--bg:#eef0ec;--paper:#ffffff;--ink:#16202b;--mute:#5b6673;--line:#d5dad3;--acc:#f2c200;--blue:#1f4e8c;--soft:#f5f6f2;--ok:#1d7a46;--bad:#b3261e;--accInk:#1b1600}
+@media (prefers-color-scheme:dark){:root{--bg:#14171a;--paper:#1d2126;--ink:#e8ecef;--mute:#9aa6b2;--line:#343b43;--acc:#f2c200;--blue:#8db7ee;--soft:#252a30;--ok:#6fd39b;--bad:#ff8a80}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
@@ -26,6 +27,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 input,select,textarea{font-size:16px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
 textarea{resize:vertical;min-height:64px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[data-off~="x"]{display:none!important}
+#materi{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card.nonaktif{opacity:.5;background:var(--soft)}.card.nonaktif .fld{pointer-events:none}
+.fn{font-size:14px;color:var(--mute);background:var(--soft);border-radius:8px;padding:8px 12px;margin:0 0 8px}.fn b{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -37,12 +42,12 @@ textarea{resize:vertical;min-height:64px}
 .top h1{font-size:18px;font-weight:700;margin-right:auto}
 @media(max-width:900px){.top .long{display:none}.sync{display:none}}
 .chip{border:0;border-radius:999px;min-height:44px;padding:0 16px;font-weight:700;background:var(--acc);color:var(--accInk);cursor:pointer}
-.ghost{border:1px solid color-mix(in srgb,var(--paper) 40%,transparent);background:transparent;color:var(--paper);border-radius:999px;min-height:44px;padding:0 14px;cursor:pointer}
+.ghost{border:1px solid rgba(255,255,255,.4);background:transparent;color:var(--paper);border-radius:999px;min-height:44px;padding:0 14px;cursor:pointer}
 .sync{font-size:13px;opacity:.85;white-space:nowrap}
 .steps{display:flex;gap:4px;overflow-x:auto;margin-top:8px;scrollbar-width:none}
 .steps a{flex:none;color:var(--paper);opacity:.8;text-decoration:none;padding:10px 12px;font-size:14px;border-bottom:3px solid transparent;white-space:nowrap}
 .steps a.on{opacity:1;border-color:var(--acc);font-weight:600}
-.steps b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--paper) 18%,transparent);font-size:12px;margin-right:6px}
+.steps b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.18);font-size:12px;margin-right:6px}
 main{max-width:1240px;margin:0 auto;padding:18px max(2.5vw,10px) 80px}
 .sheet{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,28px);margin-bottom:18px;scroll-margin-top:120px}
 .sheet>header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px}
@@ -68,7 +73,7 @@ main{max-width:1240px;margin:0 auto;padding:18px max(2.5vw,10px) 80px}
 .seg.box button{font-weight:500;text-align:left}
 .seg.box button::before{content:"☐ ";}
 .seg.box button.on::before{content:"☑ "}
-.seg.box button.on{background:color-mix(in srgb,var(--acc) 30%,var(--paper));color:var(--ink);border-color:var(--acc)}
+.seg.box button.on{background:rgba(242,194,0,.32);color:var(--ink);border-color:var(--acc)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;background:var(--soft);border-radius:8px;padding:10px 12px;margin:14px 0}
 .legend b{font-weight:700}
 </style>
@@ -84,11 +89,11 @@ main{max-width:1240px;margin:0 auto;padding:18px max(2.5vw,10px) 80px}
     <a href="#s1"><b>2</b>Identitas</a>
     <a href="#sB"><b>3</b>Pembukaan</a>
     <a href="#s2"><b>4</b>Tugas T1–T10</a>
-    <a href="#s3"><b>5</b>Data khusus</a>
-    <a href="#s4"><b>6</b>Kejadian</a>
-    <a href="#s5"><b>7</b>Perhatian</a>
-    <a href="#sQ"><b>8</b>Kuesioner akhir</a>
-    <a href="#s6"><b>9</b>Wawancara F7</a>
+    <a href="#s3"><b>5</b>Data khusus T8 · T9</a>
+    <a href="#s4" data-m="kejadian"><b>6</b>Kejadian</a>
+    <a href="#s5" data-m="perhatian"><b>7</b>Perhatian</a>
+    <a href="#s6"><b>8</b>Wawancara F7</a>
+    <a href="#sQ"><b>9</b>Kuesioner akhir</a>
     <a href="#s7"><b>10</b>Ekspor</a>
   </nav>
 </div>
@@ -98,7 +103,7 @@ main{max-width:1240px;margin:0 auto;padding:18px max(2.5vw,10px) 80px}
 <style>
 .chk{display:grid;gap:6px}
 .chk .seg button{width:100%}
-.say{background:color-mix(in srgb,var(--blue) 9%,var(--paper));border-left:4px solid var(--blue);border-radius:8px;padding:10px 14px;font-size:18px;line-height:1.45;margin:0 0 10px}
+.say{background:rgba(80,130,200,.12);border-left:4px solid var(--blue);border-radius:8px;padding:10px 14px;font-size:18px;line-height:1.45;margin:0 0 10px}
 .say b{display:block;font-size:12px;color:var(--blue);letter-spacing:.02em;margin-bottom:2px}
 .lk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 .lk a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:700;text-decoration:none}
@@ -117,17 +122,22 @@ main{max-width:1240px;margin:0 auto;padding:18px max(2.5vw,10px) 80px}
         <button data-v="Rekam">Rekam layar + suara ponsel siap</button>
         <button data-v="Akun">Data akun uji untuk T1 siap</button>
         <button data-v="Saldo">Saldo/top-up uji untuk T2 siap</button>
-        <button data-v="Kunci">Kunci jawaban (bangunan_kotabaru + bidang_kotabaru) sudah dimuat</button>
-        <button data-v="Persona">Kartu persona sesuai kelompok</button>
+        <button data-v="Kunci" data-m="key">Kunci jawaban (bangunan_kotabaru + bidang_kotabaru) sudah dimuat</button>
+        <button data-v="Persona" data-m="persona">Kartu persona sesuai kelompok</button>
       </div>
     </div>
     <div class="card set">
-      <h3>Kunci jawaban dan link Form</h3>
+      <h3>Link Form dan kunci jawaban</h3>
       <p class="hint" style="margin:0 0 6px">Cukup diatur sekali per iPad; tersimpan di iPad ini.</p>
-      <div class="lk"><label class="add" for="kfile" style="display:inline-flex;align-items:center;cursor:pointer">Muat file kunci (bangunan + bidang)</label><input type="file" id="kfile" accept=".json,.geojson,application/json,application/geo+json" multiple hidden><button class="now" type="button" data-open-key>Buka kunci</button></div>
-      <p class="hint" id="kstat" style="margin:0">Belum ada kunci jawaban.</p>
+      <div class="lk" data-m="key"><label class="add" for="kfile" style="display:inline-flex;align-items:center;cursor:pointer">Muat file kunci (bangunan + bidang)</label><input type="file" id="kfile" accept=".json,.geojson,application/json,application/geo+json" multiple hidden><button class="now" type="button" data-open-key>Buka kunci</button></div>
+      <p class="hint" id="kstat" data-m="key" style="margin:0">Belum ada kunci jawaban.</p>
       <label for="L_f5">Link Google Form kuesioner akhir (HARUS + NASA-TLX)</label><input id="L_f5" data-link="f5" inputmode="url">
     </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Materi sesi (nyalakan yang benar-benar dipakai)</h3>
+    <p class="hint" style="margin:0 0 8px">Yang dimatikan disembunyikan dari halaman, ringkasan, dan PDF. Tersimpan di iPad ini.</p>
+    <div class="seg box multi chk" id="materi"></div>
   </div>
 </section>
 
@@ -137,7 +147,7 @@ main{max-width:1240px;margin:0 auto;padding:18px max(2.5vw,10px) 80px}
     <div><span class="lb">Kode peserta</span><div class="v"><span class="pfx" id="kodeShow">P__</span></div></div>
     <div><label for="tgl">Tanggal</label><div class="v"><input type="date" id="tgl" data-k="meta.tanggal"></div></div>
     <div><span class="lb">Kota</span><div class="v"><div class="seg box" data-k="meta.kota"><button data-v="Yogyakarta">Yogyakarta</button><button data-v="Jakarta">Jakarta</button></div></div></div>
-    <div><span class="lb">Kelompok</span><div class="v"><div class="seg box" data-k="meta.kelompok"><button data-v="Mahasiswa">Mahasiswa</button><button data-v="PPAT">PPAT</button><button data-v="Peruri">Peruri</button><button data-v="Bank Tanah/ATR BPN">Bank Tanah/ATR BPN</button></div></div></div>
+    <div><span class="lb">Kelompok</span><div class="v"><div class="seg box" data-k="meta.kelompok"><button data-v="Mahasiswa">Mahasiswa</button><button data-v="PPAT">PPAT</button><button data-v="Peruri">Peruri</button><button data-v="Bank Tanah/ATR BPN">Bank Tanah/ATR BPN</button><button data-v="Surveyor berlisensi">Surveyor berlisensi</button></div></div></div>
     <div><label for="fas">Fasilitator</label><div class="v"><input id="fas" data-k="meta.fasilitator"></div></div>
     <div><label for="pen">Pencatat</label><div class="v"><input id="pen" data-k="meta.pencatat"></div></div>
     <div><span class="lb">Perangkat</span><div class="v"><div class="seg box" data-k="meta.os"><button data-v="Android">Android</button><button data-v="iOS">iOS</button></div><input data-k="meta.model" placeholder="model" aria-label="Model perangkat" style="flex:1 1 140px"></div></div>
@@ -152,33 +162,47 @@ main{max-width:1240px;margin:0 auto;padding:18px max(2.5vw,10px) 80px}
   <div class="say"><b>Bacakan</b>Terima kasih sudah bersedia ikut. Kami sedang menguji aplikasi Pix2Land, bukan kemampuan Anda, jadi tidak ada jawaban yang salah. Selama sesi, layar ponsel dan suara Anda direkam untuk analisis tim. Anda boleh berhenti kapan saja.</div>
   <div class="card"><h3>Persetujuan</h3><p class="hint" style="margin:0 0 8px">Pastikan peserta setuju ikut dan direkam. Nama peserta tidak dicatat di halaman ini.</p>
     <div class="seg box" data-k="meta.f1"><button data-v="Ya">Peserta sudah menyatakan setuju</button></div></div>
-  <div class="card" style="margin-top:14px"><h3>Latihan di S0 (berpikir bersuara)</h3>
+  <div class="card" data-m="latihan" style="margin-top:14px"><h3>Latihan di S0 (berpikir bersuara)</h3>
     <div class="say"><b>Bacakan</b>Sambil mencoba aplikasi nanti, tolong ucapkan apa yang Anda lihat dan pikirkan, seperti sedang bercerita. Mari coba dulu: arahkan kamera ke sekitar dan ceritakan apa yang Anda lihat.</div>
     <div class="seg box" data-k="meta.latihan"><button data-v="Ya">Latihan selesai, peserta paham</button></div></div>
 </section>
 
 <style>
 .tasks{border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}
-.th,.tr{display:grid;grid-template-columns:118px 192px 132px 152px 112px minmax(0,1fr);gap:6px 8px;align-items:center;padding:8px 10px}
+.th,.tr{display:grid;grid-template-columns:118px 192px 164px 152px 112px minmax(0,1fr);gap:6px 8px;align-items:center;padding:8px 10px}
 .th{background:var(--soft);font-size:13px;font-weight:700;border-bottom:1.5px solid var(--ink)}
 .tr{border-bottom:1px solid var(--line);grid-template-areas:"n n n n n n" "t h w p e q" "s c c c c c"}
 .tr .n{grid-area:n}.tr .n .say{font-size:17px;margin:4px 0 6px}
 .kb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
-.kb .kv{background:color-mix(in srgb,var(--acc) 22%,var(--paper));border-radius:8px;padding:6px 10px;font-size:15px}
+.kb .kv{background:rgba(242,194,0,.24);border-radius:8px;padding:6px 10px;font-size:15px}
 .kb .kv i{font-style:normal;color:var(--mute);font-size:12px;display:block}
 .kb .kv b{font-size:19px;font-variant-numeric:tabular-nums}
 .mt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mt input{flex:1 1 200px;width:auto}
 .tr .s .lbl{display:block}.tr .s select{min-height:40px;padding:6px 8px}
 .tr:last-child{border-bottom:0}
-.tr.running{background:color-mix(in srgb,var(--acc) 14%,var(--paper))}
+.tr.running{background:rgba(242,194,0,.15)}
 .tr .t{grid-area:t;font-weight:700;line-height:1.25}.tr .t small{display:block;font-weight:400;color:var(--mute);font-size:13px}
 .tr .s{grid-area:s}.tr .h{grid-area:h}.tr .w{grid-area:w}.tr .p{grid-area:p}.tr .e{grid-area:e}.tr .q{grid-area:q}.tr .c{grid-area:c}
 .tr .c textarea{min-height:48px}
-.sw{display:flex;gap:6px;align-items:center}
-.sw input{width:72px;text-align:center;font-variant-numeric:tabular-nums;font-weight:700;padding:9px 4px}
-.sw button{min-width:52px;min-height:44px;border-radius:8px;border:0;background:var(--ok);color:#fff;font-weight:700;cursor:pointer}
-.sw button.stop{background:var(--bad)}
-.sw input.over{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--paper))}
+.sw{display:flex;gap:8px;align-items:center}
+.ring{position:relative;width:78px;height:78px;flex:none;border:0;border-radius:50%;background:var(--paper);padding:0;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:var(--ok);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .4s linear}
+.ring .rt{position:relative;display:block;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;line-height:1.1}
+.ring .rs{position:relative;display:block;font-size:11px;font-weight:700;color:var(--ok);text-transform:none}
+.ring.run{box-shadow:0 0 0 3px rgba(40,150,90,.35)}
+.ring.run .rs{color:var(--bad)}
+.ring.over .fg{stroke:var(--bad)}
+.ring.over .rt{color:var(--bad)}
+.ring.over.run{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(200,50,40,.35)}}
+.swc{display:grid;gap:4px;justify-items:start}
+.swc input{width:66px;min-height:36px;padding:4px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
+.swc .rst{min-height:36px;min-width:66px;border-radius:8px;border:1px solid var(--line);background:var(--soft);font-size:13px;font-weight:600;cursor:pointer}
+.swc .rst.sure{background:var(--bad);color:#fff;border-color:var(--bad)}
+.ot{font-size:12px;font-weight:700;color:var(--bad);white-space:nowrap;min-height:14px}
 .kf{margin-bottom:8px}
 .cnt{display:flex;align-items:center;gap:4px}
 .cnt button{width:40px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--soft);font-size:20px;cursor:pointer}
@@ -200,7 +224,7 @@ main{max-width:1240px;margin:0 auto;padding:18px max(2.5vw,10px) 80px}
     <span><b>Target waktu</b> T1 2:30 · T2 0:30 · T3 1:00 · T4 1:00; angka berubah merah bila lewat target.</span>
     <span><b>Waktu:</b> tekan Mulai saat tugas dibacakan selesai, Stop saat peserta menyatakan selesai; angka bisa diketik ulang.</span>
   </div>
-  <div class="card" style="margin-bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span><b>Persil untuk peserta ini:</b> <span id="persilTxt">belum dipilih</span></span><button class="add" type="button" data-open-key>Pilih / lihat kunci</button></div>
+  <div class="card" data-m="key" style="margin-bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span><b>Persil untuk peserta ini:</b> <span id="persilTxt">belum dipilih</span></span><button class="add" type="button" data-open-key>Pilih / lihat kunci</button></div>
   <div class="tasks">
     <div class="th"><span>Tugas</span><span>Hasil</span><span>Waktu (mm:ss)</span><span>Petunjuk</span><span>Kesalahan</span><span>SEQ</span></div>
     <div id="taskRows"></div>
@@ -217,24 +241,25 @@ main{max-width:1240px;margin:0 auto;padding:18px max(2.5vw,10px) 80px}
 .inl input{width:120px}
 .hint{font-size:13px;color:var(--mute)}
 .badge{font-size:13px;font-weight:700;border-radius:6px;padding:3px 8px}
-.badge.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
-.badge.no{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.badge.ok{background:rgba(40,150,90,.18);color:var(--ok)}
+.badge.no{background:rgba(200,50,40,.15);color:var(--bad)}
 </style>
 <section class="sheet" id="s3">
-  <header><span class="num">5</span><h2>Data khusus</h2><span class="formtag">F3</span><span class="when">Saat T7 dan T9</span></header>
+  <header><span class="num">5</span><h2>Data khusus</h2><span class="formtag">F3</span><span class="when">Saat T8 dan T9</span></header>
   <div class="two">
-    <div class="card">
-      <h3>T7 · Batas persil: ketepatan posisi</h3>
+    <div class="card nonaktif" data-m="task-T8" aria-disabled="true">
+      <h3>T8 · Batas persil: ketepatan posisi <span class="badge no">Nonaktif</span></h3>
+      <p class="hint" style="margin:0 0 10px">Tidak diukur pada uji ini (tanpa meteran/RTK). Catat hasil T8 di tabel tugas saja.</p>
       <div class="fld"><span class="k">Jarak titik berdiri peserta ke titik acuan</span>
-        <div class="inl"><input type="number" inputmode="decimal" step="0.01" min="0" data-k="f3.t7.jarak" aria-label="Jarak dalam meter"><span>m</span><span id="t7badge"></span></div>
+        <div class="inl"><input type="number" inputmode="decimal" step="0.01" min="0" data-k="f3.t7.jarak" aria-label="Jarak dalam meter" disabled><span>m</span><span id="t7badge"></span></div>
         <p class="hint">Ukur dengan meteran atau RTK. Berhasil bila ≤ 2 m (F9).</p></div>
       <div class="fld"><span class="k">Alat ukur</span><div class="seg box" data-k="f3.t7.alat"><button data-v="Meteran">Meteran</button><button data-v="RTK">RTK</button></div></div>
     </div>
-    <div class="card">
+    <div class="card" data-m="task-T9">
       <h3>T9 · Risiko dan kesehatan properti</h3>
-      <div class="fld"><span class="k">Persona yang dibacakan <span class="hint" id="personaHint"></span></span><div class="seg box" data-k="f3.t9.persona"><button data-v="PPAT">PPAT</button><button data-v="Petugas Peruri">Petugas Peruri</button><button data-v="Petugas Bank Tanah/ATR BPN">Petugas Bank Tanah/ATR BPN</button><button data-v="Calon pembeli">Calon pembeli</button><button data-v="Penilai">Penilai</button></div></div>
+      <div class="fld" data-m="persona"><span class="k">Persona yang dibacakan <span class="hint" id="personaHint"></span></span><div class="seg box" data-k="f3.t9.persona"><button data-v="PPAT">PPAT</button><button data-v="Petugas Peruri">Petugas Peruri</button><button data-v="Petugas Bank Tanah/ATR BPN">Petugas Bank Tanah/ATR BPN</button><button data-v="Calon pembeli">Calon pembeli</button><button data-v="Penilai">Penilai</button></div></div>
       <div class="fld"><span class="k">Keputusan peserta</span><div class="seg box" data-k="f3.t9.keputusan"><button data-v="Ditandai">Ditandai untuk diperiksa lebih lanjut</button><button data-v="Tidak ditandai">Tidak ditandai</button></div></div>
-      <div class="fld"><span class="k">Masalah yang ditetapkan ditemukan?</span><div class="seg box" data-k="f3.t9.ditemukan"><button data-v="Ya">Ya</button><button data-v="Tidak">Tidak</button></div></div>
+      <div class="fld" data-m="key"><span class="k">Masalah yang ditetapkan ditemukan?</span><div class="seg box" data-k="f3.t9.ditemukan"><button data-v="Ya">Ya</button><button data-v="Tidak">Tidak</button></div></div>
       <div class="fld"><span class="k">Dimensi yang disebut peserta sebagai alasan <span class="hint">(boleh lebih dari satu)</span></span><div class="seg box multi" data-k="f3.t9.dimensi"><button data-v="Fisik">Fisik</button><button data-v="Hukum/penguasaan">Hukum/penguasaan</button><button data-v="Fiskal/nilai">Fiskal/nilai</button><button data-v="Tata ruang">Tata ruang</button><button data-v="Lingkungan/risiko">Lingkungan/risiko</button></div></div>
       <div class="fld"><label class="k" for="alasan">Alasan dengan kata-kata peserta</label><textarea id="alasan" data-k="f3.t9.alasan"></textarea></div>
     </div>
@@ -253,7 +278,7 @@ main{max-width:1240px;margin:0 auto;padding:18px max(2.5vw,10px) 80px}
 .empty{padding:14px 10px;color:var(--mute);font-size:14px}
 @media(max-width:760px){.evr.h{display:none}.evr{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px}.evr .k1{grid-column:1/-1}.evr .k2{grid-column:1/-1}}
 </style>
-<section class="sheet" id="s4">
+<section class="sheet" id="s4" data-m="kejadian">
   <header><span class="num">6</span><h2>Kejadian selama sesi</h2><span class="formtag">F3</span><span class="when">Kapan saja terjadi</span></header>
   <p class="note">Tekan salah satu tombol cepat: jam sekarang dan tugas yang sedang berjalan terisi otomatis.</p>
   <div class="quick" id="quick"></div>
@@ -271,18 +296,11 @@ main{max-width:1240px;margin:0 auto;padding:18px max(2.5vw,10px) 80px}
 .gb .big:active{background:var(--blue)}
 .gb .mn{min-height:36px;border:1px solid var(--line);background:transparent;border-radius:8px;cursor:pointer;font-size:14px}
 </style>
-<section class="sheet" id="s5">
+<section class="sheet" id="s5" data-m="perhatian">
   <header><span class="num">7</span><h2>Perhatian peserta <span class="hint">(opsional)</span></h2><span class="formtag">F3</span><span class="when">Sepanjang rute</span></header>
   <p class="note">Ketuk kotak gelap setiap kali peserta mengangkat pandangan dari layar ke sekitarnya.</p>
   <div class="gl" id="glance"></div>
   <div class="fld"><label class="k" for="yur">Momen ketika peserta memperlakukan Pix2Land sebagai batas yuridis atau penilaian resmi</label><textarea id="yur" data-k="f3.yuridis"></textarea></div>
-</section>
-
-<section class="sheet" id="sQ">
-  <header><span class="num">8</span><h2>Kuesioner akhir</h2><span class="formtag">HARUS · NASA-TLX</span><span class="when">Setelah T10, diisi peserta</span></header>
-  <div class="say"><b>Bacakan</b>Tugasnya sudah selesai, terima kasih. Sekarang ada kuesioner singkat. Tulis kode peserta <span class="kodeTxt">P__</span> di bagian awal. Pada kuesioner beban nomor 4, angka kecil berarti berhasil.</div>
-  <div class="card"><h3>Google Form HARUS + NASA-TLX</h3><div class="lk"><a data-go-link="f5" target="_blank" rel="noopener">Buka kuesioner akhir</a></div><div class="seg box" data-k="meta.f5"><button data-v="Ya">Kuesioner sudah dikirim</button></div></div>
-  <p class="hint">Setelah Form terkirim, kembali ke halaman ini lewat ikon di Home Screen; isian di sini tetap tersimpan.</p>
 </section>
 
 <style>
@@ -302,7 +320,7 @@ ol.tm{padding-left:22px;margin:0}ol.tm li{margin-bottom:8px}
 @media(max-width:760px){.qr{grid-template-columns:36px minmax(0,1fr)}.qr textarea{grid-column:1/-1}.qr.h{display:none}}
 </style>
 <section class="sheet" id="s6">
-  <header><span class="num">9</span><h2>Lembar wawancara</h2><span class="formtag">F7</span><span class="when">Akhir sesi, fasilitator</span></header>
+  <header><span class="num">8</span><h2>Lembar wawancara</h2><span class="formtag">F7</span><span class="when">Setelah T10, fasilitator</span></header>
   <div class="f7h">
     <div><span class="k">Kode peserta</span><div class="ro" id="f7kode">P__</div></div>
     <div><span class="k">Tanggal</span><div class="ro" id="f7tgl">–</div></div>
@@ -341,12 +359,21 @@ ol.tm{padding-left:22px;margin:0}ol.tm li{margin-bottom:8px}
 .sesl button.cur{border-color:var(--ink);border-width:2px}
 .sesl small{color:var(--mute)}
 </style>
+<section class="sheet" id="sQ">
+  <header><span class="num">9</span><h2>Kuesioner akhir</h2><span class="formtag">HARUS · NASA-TLX</span><span class="when">Paling akhir, setelah wawancara; diisi peserta</span></header>
+  <div class="say"><b>Bacakan</b>Terima kasih untuk ceritanya. Terakhir, ada kuesioner singkat. Tulis kode peserta <span class="kodeTxt">P__</span> di bagian awal. Pada kuesioner beban nomor 4, angka kecil berarti berhasil.</div>
+  <div class="card"><h3>Google Form HARUS + NASA-TLX</h3><div class="lk"><a data-go-link="f5" target="_blank" rel="noopener">Buka kuesioner akhir</a></div><div class="seg box" data-k="meta.f5"><button data-v="Ya">Kuesioner sudah dikirim</button></div></div>
+  <p class="hint">Setelah Form terkirim, kembali ke halaman ini lewat ikon di Home Screen; isian di sini tetap tersimpan.</p>
+</section>
+
+<div class="acts" style="justify-content:flex-end;margin:-6px 0 18px"><button class="pri" type="button" data-pdf>Selesai sesi: simpan PDF peserta ini</button></div>
 <section class="sheet" id="s7">
   <header><span class="num">10</span><h2>Rekap dan ekspor</h2><span class="when">Setelah sesi selesai</span></header>
   <div class="sum" id="sum"></div>
   <p class="miss" id="miss"></p>
   <div class="acts">
-    <button class="pri" id="dlTask" type="button">Unduh CSV tugas (semua peserta)</button>
+    <button class="pri" type="button" data-pdf>Simpan PDF peserta ini</button>
+    <button id="dlTask" type="button">Unduh CSV tugas (semua peserta)</button>
     <button id="dlSes" type="button">Unduh CSV sesi + F7</button>
     <button id="dlJson" type="button">Unduh cadangan JSON</button>
   </div>
@@ -362,6 +389,7 @@ ol.tm{padding-left:22px;margin:0}ol.tm li{margin-bottom:8px}
     <p class="hint" id="impNote" style="margin:8px 0 0">Bila satu peserta dicatat di dua iPad (misalnya F3 oleh pencatat, F7 oleh fasilitator), bagian yang terbaru dari masing-masing iPad yang dipakai. CSV dari tiap iPad juga bisa langsung ditempel berurutan di Sheets karena kolomnya sama.</p>
   </div>
   <p class="hint" id="dlNote">Data tersimpan otomatis di iPad ini dan tidak dikirim ke mana pun. Unduh cadangan JSON setiap selesai sesi.<span id="dbNote" hidden></span></p>
+  <a id="openFile" class="add" hidden style="display:inline-flex;align-items:center;text-decoration:none;margin:4px 0" target="_blank">Buka file terakhir</a>
   <textarea id="cpy" readonly rows="8" aria-label="Isi CSV untuk disalin"></textarea>
   <h3 style="font-size:17px;margin-top:18px">Semua peserta</h3>
   <div class="scroll"><table class="list" id="all"></table></div>
@@ -380,7 +408,7 @@ ol.tm{padding-left:22px;margin:0}ol.tm li{margin-bottom:8px}
 .kdet td:first-child{color:var(--mute);font-size:14px;width:38%}
 .kdet td:last-child{font-size:19px;font-weight:600;overflow-wrap:anywhere}
 </style>
-<button class="fab" type="button" data-open-key>Kunci jawaban</button>
+<button class="fab" type="button" data-m="key" data-open-key>Kunci jawaban</button>
 <div class="dlg" id="kdlg" role="dialog" aria-modal="true" aria-labelledby="kT">
   <div class="box">
     <h3 id="kT">Kunci jawaban</h3>
@@ -405,20 +433,21 @@ ol.tm{padding-left:22px;margin:0}ol.tm li{margin-bottom:8px}
 
 <script>
 {
-const TASKS=[["T1","Buat akun (register)","Sebelum mulai",150],["T2","Top-up dana","Untuk membeli data premium bangunan",30],["T3","Mulai AR + konfigurasi","Jarak render 3D, kepekatan bidang, oklusi",60],["T4","Eksplor peta dasar","",60],["T5","Luas dan jumlah lantai","Baca/sebutkan"],["T6","Hak dan beban","Baca/sebutkan"],["T7","Batas persil","Berdiri di sudut depan persil (overlay)"],["T8","Peta mini","Status bangunan/hak persil tetangga"],["T9","Risiko · kesehatan properti",""],["T10","Perizinan",""]];
+const TASKS=[["T1","Buat akun (register)","Sebelum mulai",150],["T2","Top-up dana","Untuk membeli data premium bangunan",30],["T3","Mulai AR + konfigurasi","Jarak render 3D, kepekatan bidang, oklusi",60],["T4","Eksplor peta dasar","",60],["T5","Peta mini: coba basemap","Ganti/jelajahi peta dasar"],["T6","Luas dan jumlah lantai","Baca/sebutkan"],["T7","Hak dan beban","Baca/sebutkan"],["T8","Batas persil","Berdiri di sudut depan persil (overlay)"],["T9","Risiko · kesehatan properti",""],["T10","Perizinan",""]];
+const FN={T1:"Biarkan peserta mencoba sendiri dulu. Bantu hanya bila macet, lalu catat Hasil D (dibantu) dan tingkat petunjuk.",T2:"Biarkan peserta mencoba sendiri dulu. Bantu hanya bila macet, lalu catat Hasil D (dibantu) dan tingkat petunjuk."};
 const KONFIG=["Jarak render 3D","Kepekatan bidang","Oklusi"];
 const SAY={T1:"Sebelum mulai, buat akun baru (register) di Pix2Land. Beri tahu saya saat akun sudah bisa dipakai.",
 T2:"Isi saldo (top-up) agar Anda dapat membeli data premium bangunan.",
 T3:"Mulai tampilan AR di sini. Setelah aplikasi mengenali posisi Anda, atur jarak render 3D, kepekatan bidang, dan oklusi tampilan bentuk bangunan.",
 T4:"Jelajahi peta dasar selama sekitar satu menit. Ceritakan apa saja yang Anda lihat.",
-T5:"Berapa luas tanah dan jumlah lantai properti ini?",
-T6:"Apa jenis hak persil ini, dan apakah ada beban di atasnya?",
-T7:"Tampilkan batas persil ini di kamera. Berdirilah di titik yang menurut Anda merupakan sudut depan persil.",
-T8:"Buka peta mini dan pilih salah satu persil tetangga. Apa status bangunan dan haknya? (Fasilitator: cek persil tetangga di tombol Kunci jawaban.)",
+T5:"Buka peta mini dan coba ganti peta dasarnya (basemap). Ceritakan apa yang Anda lihat dan mana yang paling membantu.",
+T6:"Berapa luas tanah dan jumlah lantai properti ini?",
+T7:"Apa jenis hak persil ini, dan apakah ada beban di atasnya?",
+T8:"Tampilkan batas persil ini di kamera. Berdirilah di titik yang menurut Anda merupakan sudut depan persil.",
 T9:"",
 T10:"Apakah bangunan ini sudah memiliki PBG dan SLF?"};
 const PERSONA={"PPAT":"Anda adalah PPAT. Para pihak meminta Anda membuat akta jual beli untuk properti ini. Sebelum menyiapkan akta, Anda ingin tahu apakah ada hal yang perlu diperiksa lebih lanjut.","Petugas Peruri":"Anda bertugas memastikan data sertipikat elektronik sesuai dengan properti yang sebenarnya. Sebelum data ini disahkan, Anda ingin tahu apakah ada hal yang perlu diperiksa lebih lanjut.","Petugas Bank Tanah/ATR BPN":"Anda adalah petugas yang menerima pengajuan pendaftaran peralihan hak atau rencana pengadaan tanah untuk properti ini. Sebelum diproses, Anda ingin tahu apakah ada hal yang perlu diperiksa lebih lanjut.","Calon pembeli":"Anda sedang mempertimbangkan untuk membeli properti ini sebagai rumah tinggal. Sebelum menghubungi notaris/PPAT, Anda ingin tahu apakah ada hal yang perlu diperiksa lebih lanjut.","Penilai":"Anda adalah penilai properti yang diminta bank menilai properti ini sebagai agunan kredit. Sebelum survei resmi, Anda ingin tahu apakah ada hal yang perlu diperiksa lebih lanjut."};
-const KEYRX={T5:/^(luas_tanah|luas_bangunan|jumlah_lantai)$/,T6:/^(jenis_hak|status_tanggungan|nomor_su)$/,T8:/^(TIPEHAK|jenis_hak|penggunaan|fungsi)$/,T9:/^(status_tanggungan|peruntukan|kode_zona|kdb|klb|kdh|flood_risk|landslide_risk|fire_risk|eq_risk|kondisi)$/,T10:/^(nomor_pbg|nomor_slf|status_pembangunan)$/};
+const KEYRX={T6:/^(luas_tanah|luas_bangunan|jumlah_lantai)$/,T7:/^(jenis_hak|status_tanggungan|nomor_su)$/,T9:/^(status_tanggungan|peruntukan|kode_zona|flood_risk|landslide_risk|fire_risk|eq_risk|kondisi)$/,T10:/^(nomor_pbg|nomor_slf|status_pembangunan)$/};
 const NICE={luas_tanah:"Luas tanah (m²)",luas_bangunan:"Luas bangunan (m²)",jumlah_lantai:"Jumlah lantai",jenis_hak:"Jenis hak",status_tanggungan:"Beban (hak tanggungan)",nomor_su:"Nomor SU",TIPEHAK:"Tipe hak (bidang)",penggunaan:"Penggunaan",fungsi:"Fungsi",peruntukan:"Peruntukan",kode_zona:"Kode zona",kdb:"KDB",klb:"KLB",kdh:"KDH",flood_risk:"Risiko banjir",landslide_risk:"Risiko longsor",fire_risk:"Risiko kebakaran",eq_risk:"Risiko gempa",kondisi:"Kondisi",nomor_pbg:"Nomor PBG",nomor_slf:"Nomor SLF",status_pembangunan:"Status pembangunan",alamat:"Alamat",nib:"NIB",id_bangunan:"ID bangunan",sumber:"Sumber data"};
 const DROP=/^(nama_pemilik|nama_penerima)$/;
 const fmtV=v=>/^-?\d+(\.\d+)?$/.test(v)&&Math.abs(+v)>=1000?(+v).toLocaleString("id-ID"):v;
@@ -426,7 +455,8 @@ const LINKS0={f5:"https://docs.google.com/forms/d/e/1FAIpQLSdINOrUNaGcNs5n9H_fpP
 const COL={meta:"v2meta",f3:"v2f3",f7:"v2f7"};
 const STAS=["S0","S1","S2","S3","S4","S5"];
 const STN={S0:"Latihan"};
-const QS=["Bagaimana Anda biasanya memeriksa properti seperti ini, dan berapa lama prosesnya?","Informasi apa di Pix2Land yang akan mengubah langkah Anda berikutnya dalam pekerjaan? Informasi apa yang tidak Anda perlukan?","Kapan Anda percaya pada yang Anda lihat, dan kapan Anda ragu (data, posisi batas, kemutakhiran)?","Adakah yang sulit dibaca atau dipahami di layar (istilah hukum, warna, kode seperti KDB/KLB)?","Seberapa sering Anda menatap layar dibanding sekitar Anda? Apakah terasa aman?","Satu perubahan apa yang paling membuat Pix2Land cocok dengan pekerjaan Anda?","Ada hal lain yang ingin Anda sampaikan?"];
+const QSURV="Khusus surveyor berlisensi: Dalam pekerjaan Anda mendukung penerbitan sertipikat (pengukuran, penetapan batas, pemetaan bidang), informasi atau fitur apa di Pix2Land yang akan membantu? Apa yang masih kurang atau perlu dibuat lebih akurat?";
+const QS=["Bagaimana Anda biasanya memeriksa properti seperti ini, dan berapa lama prosesnya?","Informasi apa di Pix2Land yang akan mengubah langkah Anda berikutnya dalam pekerjaan? Informasi apa yang tidak Anda perlukan?","Kapan Anda percaya pada yang Anda lihat, dan kapan Anda ragu (data, posisi batas, kemutakhiran)?","Adakah yang sulit dibaca atau dipahami di layar (istilah hukum, warna, atau kode)?","Seberapa sering Anda menatap layar dibanding sekitar Anda? Apakah terasa aman?","Satu perubahan apa yang paling membuat Pix2Land cocok dengan pekerjaan Anda?","Ada hal lain yang ingin Anda sampaikan?"];
 const QUICK=["Aplikasi berhenti","VPS gagal","Lokalisasi ulang","Overlay bergeser","Gangguan lalu lintas","Lainnya"];
 const LS="pix2land-f3f7-v2";
 let ipad="";try{ipad=localStorage.getItem("pix2land-ipad")||""}catch(e){}
@@ -441,29 +471,34 @@ const parse=t=>{const m=String(t).trim().match(/^(\d{1,3})(?::(\d{1,2}))?$/);if(
 
 let store={cur:null,ses:{}};
 try{store=JSON.parse(localStorage.getItem(LS))||store}catch(e){}
-const blank=k=>({meta:{kode:k,tanggal:today(),_u:0},f3:{tasks:{},t7:{},t9:{},kej:[],glance:{},_u:0},f7:{_u:0}});
+const blank=k=>({meta:{kode:k,tanggal:today(),_u:0},f3:{_tv:2,tasks:{},t7:{},t9:{},kej:[],glance:{},_u:0},f7:{_u:0}});
 let S=null;
+/* tugas dinomori ulang: T8 Peta mini -> T5, T5->T6, T6->T7, T7->T8 */
+const MAPOLD={T5:"T6",T6:"T7",T7:"T8",T8:"T5"};
+function migrate(x){if(!x||!x.f3||x.f3._tv===2)return x;const t=x.f3.tasks||{},n={};for(const k in t)n[MAPOLD[k]||k]=t[k];x.f3.tasks=n;(x.f3.kej||[]).forEach(e=>{if(e&&MAPOLD[e.tugas])e.tugas=MAPOLD[e.tugas]});x.f3._tv=2;return x}
+Object.values(store.ses||{}).forEach(migrate);
 const dirty=new Set();
 const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}};
 
 const get=p=>p.split(".").reduce((o,k)=>o==null?undefined:o[k],S);
-function set(p,v){const ks=p.split(".");let o=S;for(let i=0;i<ks.length-1;i++){o[ks[i]]??={};o=o[ks[i]]}o[ks.at(-1)]=v;touch(ks[0])}
+function set(p,v){const ks=p.split(".");let o=S;for(let i=0;i<ks.length-1;i++){o[ks[i]]??={};o=o[ks[i]]}o[ks[ks.length-1]]=v;touch(ks[0])}
 function touch(part){S[part]._u=Date.now();if(ipad&&part!=="meta")S[part]._ipad=ipad;dirty.add(part);persist();queuePush();refreshDerived()}
 
 /* ---------- build rows ---------- */
 $("#taskRows").innerHTML=TASKS.map(([id,nm,sub,tg])=>`
-<div class="tr" data-t="${id}">
-  <div class="n"><div class="say"><b>Bacakan · ${id}</b><span data-say="${id}">${SAY[id]||""}</span></div>${KEYRX[id]?`<div class="kb" data-kb="${id}"></div><div class="mt"><span class="lbl" style="display:block;margin:0">Jawaban peserta sama dengan kunci?</span><div class="seg box" data-k="f3.tasks.${id}.cocok"><button data-v="Cocok">Cocok</button><button data-v="Sebagian">Sebagian</button><button data-v="Tidak">Tidak cocok</button></div><input data-k="f3.tasks.${id}.jaw" placeholder="Jawaban peserta (angka/teks)" aria-label="Jawaban peserta ${id}"></div>`:""}</div>
+<div class="tr" data-t="${id}" data-m="task-${id}">
+  <div class="n"><div class="say"><b>Bacakan · ${id}</b><span data-say="${id}">${SAY[id]||""}</span></div>${FN[id]?`<div class="fn"><b>Catatan fasilitator:</b> ${FN[id]}</div>`:""}${KEYRX[id]?`<div class="kb" data-m="key" data-kb="${id}"></div><div class="mt" data-m="key"><span class="lbl" style="display:block;margin:0">Jawaban peserta sama dengan kunci?</span><div class="seg box" data-k="f3.tasks.${id}.cocok"><button data-v="Cocok">Cocok</button><button data-v="Sebagian">Sebagian</button><button data-v="Tidak">Tidak cocok</button></div><input data-k="f3.tasks.${id}.jaw" placeholder="Jawaban peserta (angka/teks)" aria-label="Jawaban peserta ${id}"></div>`:""}</div>
   <div class="t">${id} ${nm}${sub||tg?`<small>${[sub,tg?"target "+fmt(tg*1000):""].filter(Boolean).join(" · ")}</small>`:""}</div>
   <div class="s"><span class="lbl">Stasiun</span><select data-k="f3.tasks.${id}.st" aria-label="Stasiun ${id}"><option value="">–</option>${STAS.map(s=>`<option>${s}</option>`).join("")}</select></div>
   <div class="h"><span class="lbl">Hasil</span><div class="seg sm" data-k="f3.tasks.${id}.hasil">${["B","S","G","D","TB"].map(v=>`<button data-v="${v}">${v}</button>`).join("")}</div></div>
-  <div class="w"><span class="lbl">Waktu (mm:ss)</span><div class="sw"><input data-sw="${id}" inputmode="numeric" placeholder="00:00" aria-label="Waktu ${id}"><button type="button" data-go="${id}">Mulai</button></div></div>
+  <div class="w"><span class="lbl">Waktu</span><div class="sw"><button class="ring" type="button" data-go="${id}" aria-label="Mulai/stop stopwatch ${id}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="bg" cx="22" cy="22" r="19"/><circle class="fg" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="rt">00:00</span><span class="rs">Mulai</span></button><div class="swc"><input data-sw="${id}" inputmode="numeric" placeholder="00:00" aria-label="Ubah waktu ${id}"><button class="rst" type="button" data-rst="${id}">Reset</button><span class="ot" data-ot="${id}"></span></div></div></div>
   <div class="p"><span class="lbl">Petunjuk</span><div class="seg sm" data-k="f3.tasks.${id}.pet">${["0","1","2","3"].map(v=>`<button data-v="${v}">${v}</button>`).join("")}</div></div>
   <div class="e"><span class="lbl">Jumlah kesalahan</span><div class="cnt" data-cnt="f3.tasks.${id}.err"><button type="button" data-d="-1" aria-label="Kurangi">−</button><output>0</output><button type="button" data-d="1" aria-label="Tambah">+</button></div></div>
   <div class="q"><span class="lbl">SEQ</span><div class="seg sm" data-k="f3.tasks.${id}.seq">${[1,2,3,4,5,6,7].map(v=>`<button data-v="${v}">${v}</button>`).join("")}</div></div>
-  <div class="c">${id==="T3"?`<div class="kf"><span class="lbl" style="display:block">Konfigurasi yang berhasil diatur peserta</span><div class="seg box multi" data-k="f3.tasks.T3.konfig">${KONFIG.map(k=>`<button data-v="${k}">${k}</button>`).join("")}</div></div>`:""}<textarea data-k="f3.tasks.${id}.cat" placeholder="Catatan: apa yang dikatakan dan dilakukan peserta" aria-label="Catatan ${id}"></textarea></div>
+  <div class="c">${id==="T3"?`<div class="kf" data-m="konfig"><span class="lbl" style="display:block">Konfigurasi yang berhasil diatur peserta</span><div class="seg box multi" data-k="f3.tasks.T3.konfig">${KONFIG.map(k=>`<button data-v="${k}">${k}</button>`).join("")}</div></div>`:""}<textarea data-k="f3.tasks.${id}.cat" placeholder="Catatan: apa yang dikatakan dan dilakukan peserta" aria-label="Catatan ${id}"></textarea></div>
 </div>`).join("");
 $("#glance").innerHTML=STAS.map(s=>`<div class="gb"><div class="nm">${s}<small>${STN[s]||"&nbsp;"}</small></div><button class="big" type="button" data-gl="${s}">0</button><button class="mn" type="button" data-glm="${s}">− koreksi</button></div>`).join("");
+$("#qRows").insertAdjacentHTML("beforeend",`<div class="qr" id="qSurv" hidden><span class="no">S</span><span class="qq">${QSURV}</span><textarea data-k="f7.qs" aria-label="Catatan jawaban khusus surveyor"></textarea></div>`);
 $("#qRows").insertAdjacentHTML("beforeend",QS.map((q,i)=>`<div class="qr"><span class="no">${i+1}</span><span class="qq">${q}</span><textarea data-k="f7.q${i+1}" aria-label="Catatan jawaban ${i+1}"></textarea></div>`).join(""));
 $("#quick").innerHTML=QUICK.map(q=>`<button type="button" data-q="${q}">+ ${q}</button>`).join("");
 
@@ -489,9 +524,10 @@ function refreshDerived(){
   const j=parseFloat(S.f3.t7?.jarak);const b=$("#t7badge");
   b.innerHTML=isNaN(j)?"":j<=2?'<span class="badge ok">Berhasil ≤ 2 m</span>':'<span class="badge no">Lebih dari 2 m</span>';
   const n=parseInt(k.slice(1),10),g=S.meta.kelompok;let sug="";
-  if(g==="Mahasiswa"&&!isNaN(n))sug=n%2?"Calon pembeli":"Penilai";else if(g==="PPAT")sug="PPAT";else if(g==="Peruri")sug="Petugas Peruri";else if(g)sug="Petugas Bank Tanah/ATR BPN";
+  if(g==="Mahasiswa"&&!isNaN(n))sug=n%2?"Calon pembeli":"Penilai";else if(g==="PPAT")sug="PPAT";else if(g==="Peruri")sug="Petugas Peruri";else if(g==="Surveyor berlisensi")sug="";else if(g)sug="Petugas Bank Tanah/ATR BPN";
   $("#personaHint").textContent=sug?"· sesuai aturan F8: "+sug:"";
-  const per=S.f3.t9?.persona||sug;$('[data-say="T9"]').textContent=per?`Berikan kartu persona ${per}: “${PERSONA[per]||""}” Apakah Anda akan menandai properti ini untuk diperiksa lebih lanjut, termasuk dari sisi risikonya (misalnya banjir atau longsor)? Mengapa?`:"Pilih kelompok di langkah Identitas agar kartu persona muncul. Lalu tanyakan: apakah Anda akan menandai properti ini untuk diperiksa lebih lanjut, termasuk risikonya? Mengapa?";
+  {const sv=g==="Surveyor berlisensi";const qs=$("#qSurv");qs.hidden=!sv;qs.style.display=sv?"":"none";if(sv)$("#qRows").insertBefore(qs,$("#qRows").lastElementChild);}
+  const per=on("persona")?(S.f3.t9?.persona||sug):"";$('[data-say="T9"]').textContent=per?`Berikan kartu persona ${per}: “${PERSONA[per]||""}” Apakah Anda akan menandai properti ini untuk diperiksa lebih lanjut, termasuk dari sisi risikonya (misalnya banjir atau longsor)? Mengapa?`:(on("persona")?"Pilih kelompok di langkah Identitas agar kartu persona muncul. ":"")+"Menurut Anda, apakah properti ini perlu diperiksa lebih lanjut, termasuk dari sisi risikonya (misalnya banjir atau longsor)? Mengapa?";
   $$(".kodeTxt").forEach(e=>e.textContent=k);renderKeyChips();
   summary();
 }
@@ -510,8 +546,10 @@ document.addEventListener("click",e=>{
   if(b.dataset.now){set(b.dataset.now,nowHM());fill();return}
   if(b.dataset.d){const w=b.closest("[data-cnt]");const k=w.dataset.cnt;set(k,Math.max(0,(get(k)||0)+(+b.dataset.d)));w.querySelector("output").textContent=get(k);return}
   if(b.dataset.go){toggleSW(b.dataset.go);return}
+  if(b.dataset.rst){const id=b.dataset.rst;if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="Yakin?";clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove("sure");b.textContent="Reset"},3000);return}
+    clearTimeout(b._t);b.classList.remove("sure");b.textContent="Reset";const t=task(id);t.ms=0;t.run=null;touch("f3");tick(true);return}
   if(b.dataset.gl||b.dataset.glm){const s=b.dataset.gl||b.dataset.glm;S.f3.glance??={};S.f3.glance[s]=Math.max(0,(S.f3.glance[s]||0)+(b.dataset.gl?1:-1));touch("f3");$(`[data-gl="${s}"]`).textContent=S.f3.glance[s];return}
-  if(b.dataset.q){S.f3.kej.push({jam:nowHM(),tugas:running()||"",kejadian:b.dataset.q==="Lainnya"?"":b.dataset.q,tindakan:""});touch("f3");renderEvents(true);const r=$$("#evRows textarea");(r.at(-2)||r[0])?.focus();return}
+  if(b.dataset.q){S.f3.kej.push({jam:nowHM(),tugas:running()||"",kejadian:b.dataset.q==="Lainnya"?"":b.dataset.q,tindakan:""});touch("f3");renderEvents(true);const r=$$("#evRows textarea");(r[r.length-2]||r[0])?.focus();return}
   if(b.dataset.ev!=null){S.f3.kej.splice(+b.dataset.ev,1);touch("f3");renderEvents(true);return}
 });
 
@@ -528,8 +566,14 @@ function tick(force){
   TASKS.forEach(([id])=>{const t=S.f3.tasks[id]||{};const row=$(`.tr[data-t="${id}"]`);const inp=row.querySelector("[data-sw]"),btn=row.querySelector("[data-go]");
     const ms=(t.ms||0)+(t.run?Date.now()-t.run:0);
     if(inp!==act||force)inp.value=ms||t.run?fmt(ms):"";
-    const tg=TASKS.find(x=>x[0]===id)[3];inp.classList.toggle("over",!!tg&&ms>tg*1000);
-    btn.textContent=t.run?"Stop":ms?"Lanjut":"Mulai";btn.classList.toggle("stop",!!t.run);row.classList.toggle("running",!!t.run)});
+    const tg=TASKS.find(x=>x[0]===id)[3];const over=!!tg&&ms>tg*1000;
+    const p=tg?Math.min(100,ms/(tg*10)):(ms?((ms/1000)%60)/0.6:0);
+    btn.querySelector(".fg").style.strokeDashoffset=String(over?0:100-p);
+    btn.querySelector(".rt").textContent=fmt(ms);
+    btn.querySelector(".rs").textContent=t.run?"Stop":ms?"Lanjut":"Mulai";
+    btn.classList.toggle("run",!!t.run);btn.classList.toggle("over",over);
+    const ot=row.querySelector("[data-ot]");ot.textContent=over?"+"+fmt(ms-tg*1000)+" lewat target":tg?"target "+fmt(tg*1000):"";ot.style.color=over?"":"var(--mute)";btn.querySelector(".fg").style.opacity=ms?"1":"0";
+    row.classList.toggle("running",!!t.run)});
 }
 const ticker=setInterval(()=>{if(S&&running())tick()},500);
 
@@ -547,13 +591,13 @@ function renderEvents(force){
 
 /* ---------- summary & export ---------- */
 function summary(){
-  const t=S.f3.tasks;const done=TASKS.filter(x=>t[x[0]]?.hasil).length;
+  const t=S.f3.tasks;const done=activeTasks().filter(x=>t[x[0]]?.hasil).length;
   const B=TASKS.filter(x=>t[x[0]]?.hasil==="B").length;
   const seqs=TASKS.map(x=>+t[x[0]]?.seq).filter(Boolean);
   const tot=TASKS.reduce((a,x)=>a+(t[x[0]]?.ms||0),0);
   const f7=QS.filter((_,i)=>(S.f7["q"+(i+1)]||"").trim()).length;
-  $("#sum").innerHTML=[[done+"/"+TASKS.length,"hasil tugas tercatat"],[B,"berhasil (B)"],[seqs.length?(seqs.reduce((a,b)=>a+b,0)/seqs.length).toFixed(1):"–","rata-rata SEQ"],[fmt(tot),"total waktu tugas"],[(S.f3.kej||[]).length,"kejadian"],[f7+"/7","jawaban F7"]].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
-  const miss=TASKS.filter(x=>!t[x[0]]?.hasil).map(x=>x[0]);
+  $("#sum").innerHTML=[[done+"/"+activeTasks().length,"hasil tugas tercatat"],[B,"berhasil (B)"],[seqs.length?(seqs.reduce((a,b)=>a+b,0)/seqs.length).toFixed(1):"–","rata-rata SEQ"],[fmt(tot),"total waktu tugas"],[(S.f3.kej||[]).length,"kejadian"],[f7+"/7","jawaban F7"]].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
+  const miss=activeTasks().filter(x=>!t[x[0]]?.hasil).map(x=>x[0]);
   const m=[];if(miss.length)m.push("Hasil belum diisi: "+miss.join(", "));if(!S.meta.kota)m.push("Kota belum dipilih");if(!S.meta.kelompok)m.push("Kelompok belum dipilih");
   $("#miss").textContent=m.join(" · ");
   const ks=Object.keys(store.ses).sort();
@@ -562,17 +606,58 @@ function summary(){
 const csv=rows=>rows.map(r=>r.map(v=>{v=String(v??"");return/[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(",")).join("\r\n");
 function taskCSV(){const h=["kode","ipad_f3","tanggal","kota","kelompok","tugas","nama_tugas","stasiun","hasil","waktu_mmss","waktu_detik","target_detik","melebihi_target","petunjuk","kesalahan","seq","konfigurasi_T3","kecocokan","jawaban_peserta","catatan"];const r=[h];
   Object.keys(store.ses).sort().forEach(k=>{const s=store.ses[k];TASKS.forEach(([id,nm,sub,tg])=>{const t=s.f3?.tasks?.[id]||{};const ms=(t.ms||0)+(t.run?Date.now()-t.run:0);r.push([k,s.f3?._ipad||"",s.meta.tanggal,s.meta.kota,s.meta.kelompok,id,nm,t.st||"",t.hasil,ms?fmt(ms):"",ms?Math.round(ms/1000):"",tg||"",tg&&ms?(ms>tg*1000?"ya":"tidak"):"",t.pet,t.hasil||t.err?t.err||0:"",t.seq,id==="T3"?(t.konfig||[]).join("; "):"",t.cocok,t.jaw,t.cat])})});return csv(r)}
-function sesCSV(){const M=["tanggal","kota","kelompok","fasilitator","pencatat","os","model","versi","mulai","selesai","cuaca"];const h=["kode","ipad_f3","ipad_f7",...M,"persiapan","f1","f2","latihan","f5","f6","persil","t7_jarak_m","t7_alat","t9_persona","t9_keputusan","t9_ditemukan","t9_dimensi","t9_alasan",...STAS.map(s=>"pandangan_"+s),"yuridis","kejadian","f7_audio",...QS.map((_,i)=>"f7_q"+(i+1)),"temuan1","temuan2","temuan3"];const r=[h];
-  Object.keys(store.ses).sort().forEach(k=>{const s=store.ses[k],f=s.f3||{},t8=f.t9||{};r.push([k,f._ipad||"",s.f7?._ipad||"",...M.map(m=>s.meta[m]),(s.meta.cek||[]).join("; "),s.meta.f1,s.meta.f2,s.meta.latihan,s.meta.f5,s.meta.f6,f.persil?.label,f.t7?.jarak,f.t7?.alat,t8.persona,t8.keputusan,t8.ditemukan,(t8.dimensi||[]).join("; "),t8.alasan,...STAS.map(x=>f.glance?.[x]||0),f.yuridis,(f.kej||[]).map(e=>[e.jam,e.tugas,e.kejadian,e.tindakan&&"→ "+e.tindakan].filter(Boolean).join(" ")).join(" | "),s.f7?.audio,...QS.map((_,i)=>s.f7?.["q"+(i+1)]),s.f7?.temuan1,s.f7?.temuan2,s.f7?.temuan3])});return csv(r)}
+function sesCSV(){const M=["tanggal","kota","kelompok","fasilitator","pencatat","os","model","versi","mulai","selesai","cuaca"];const h=["kode","ipad_f3","ipad_f7",...M,"persiapan","f1","f2","latihan","f5","f6","persil","t8_batas_jarak_m","t8_batas_alat","t9_persona","t9_keputusan","t9_ditemukan","t9_dimensi","t9_alasan",...STAS.map(s=>"pandangan_"+s),"yuridis","kejadian","f7_audio",...QS.map((_,i)=>"f7_q"+(i+1)),"f7_khusus_surveyor","temuan1","temuan2","temuan3"];const r=[h];
+  Object.keys(store.ses).sort().forEach(k=>{const s=store.ses[k],f=s.f3||{},t8=f.t9||{};r.push([k,f._ipad||"",s.f7?._ipad||"",...M.map(m=>s.meta[m]),(s.meta.cek||[]).join("; "),s.meta.f1,s.meta.f2,s.meta.latihan,s.meta.f5,s.meta.f6,f.persil?.label,f.t7?.jarak,f.t7?.alat,t8.persona,t8.keputusan,t8.ditemukan,(t8.dimensi||[]).join("; "),t8.alasan,...STAS.map(x=>f.glance?.[x]||0),f.yuridis,(f.kej||[]).map(e=>[e.jam,e.tugas,e.kejadian,e.tindakan&&"→ "+e.tindakan].filter(Boolean).join(" ")).join(" | "),s.f7?.audio,...QS.map((_,i)=>s.f7?.["q"+(i+1)]),s.f7?.qs,s.f7?.temuan1,s.f7?.temuan2,s.f7?.temuan3])});return csv(r)}
 let dl=null;
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function note(t){$("#dlNote").textContent=t}
 async function save(name,data,mime){
-  const stamp=today();const filename=name+(ipad?"_iPad"+ipad:"")+"_"+stamp+(mime==="application/json"?".json":".csv");
-  try{const blob=new Blob([mime==="text/csv"?"\ufeff"+data:data],{type:mime});const file=new File([blob],filename,{type:mime});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});$("#cpy").style.display="none";return}catch(x){if(x&&x.name==="AbortError")return}}
-    const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$("#cpy").style.display="none";return}catch(e){}
-  const c=$("#cpy");c.style.display="block";c.value=data;c.focus();c.select();
-  try{await navigator.clipboard.writeText(data);$("#dlNote").textContent="Unduhan tidak tersedia di tampilan ini; isinya sudah disalin ke clipboard dan ditampilkan di bawah."}catch(e){$("#dlNote").textContent="Unduhan tidak tersedia di tampilan ini; salin isi di bawah secara manual."}
+  const ext=mime==="application/json"?".json":mime==="application/pdf"?".pdf":".csv";
+  const filename=name+(ipad?"_iPad"+ipad:"")+"_"+today()+ext;
+  const blob=data instanceof Blob?data:new Blob([mime==="text/csv"?"\ufeff"+data:data],{type:mime});
+  $("#cpy").style.display="none";
+  if(isIOS&&navigator.canShare){try{const file=new File([blob],filename,{type:mime});if(navigator.canShare({files:[file]})){await navigator.share({files:[file]});note("Terkirim/tersimpan: "+filename);return}}catch(x){if(x&&x.name==="AbortError"){note("Dibatalkan. Tekan lagi lalu pilih Simpan ke File.");return}}}
+  try{const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download=filename;a.rel="noopener";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+    note("Mengunduh "+filename+". Cek folder Download/Unduhan. Bila tidak muncul, pakai tombol di bawah untuk membuka file.");
+    if(!isIOS){const o=$("#openFile");o.href=u;o.download=filename;o.hidden=false}return}catch(e){}
+  if(typeof data==="string"){const c=$("#cpy");c.style.display="block";c.value=data;c.focus();c.select();try{await navigator.clipboard.writeText(data);note("Unduhan gagal; isi sudah disalin ke clipboard.")}catch(e){note("Unduhan gagal; salin isi di bawah secara manual.")}}
+  else note("Unduhan gagal di browser ini. Coba buka halaman di Chrome/Safari biasa.");
 }
+/* ---------- PDF ---------- */
+const libs={};const lib=src=>libs[src]||(libs[src]=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src=src;sc.onload=res;sc.onerror=()=>{delete libs[src];rej(new Error(src))};document.head.appendChild(sc)}));
+const WIN="€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ";
+const pt=v=>String(v??"").replace(/²/g,"2").replace(/³/g,"3").replace(/≤/g,"<=").replace(/≥/g,">=").replace(/→/g,"->").replace(/[☐☑✕]/g,"").replace(/[^\n\x20-\xff]/g,c=>WIN.includes(c)?c:"?");
+async function makePDF(s){
+  await lib("jspdf.umd.min.js");await lib("jspdf.plugin.autotable.min.js");
+  const {jsPDF}=window.jspdf;const d=new jsPDF({unit:"mm",format:"a4"});const W=210,M=12;let y=14;
+  const H=(t)=>{if(y>270){d.addPage();y=14}d.setFont("helvetica","bold");d.setFontSize(12);d.text(pt(t),M,y);y+=2};
+  const T=(opt)=>{d.autoTable(Object.assign({startY:y+1,margin:{left:M,right:M},styles:{fontSize:8.5,cellPadding:1.6,overflow:"linebreak",valign:"top"},headStyles:{fillColor:[22,32,43],textColor:255},theme:"grid"},opt));y=d.lastAutoTable.finalY+7};
+  const m=s.meta||{},f=s.f3||{},q=s.f7||{},t9=f.t9||{},t7=f.t7||{};
+  d.setFont("helvetica","bold");d.setFontSize(15);d.text(pt("Lembar Observasi dan Wawancara - Uji Usabilitas Pix2Land"),M,y);y+=6;
+  d.setFont("helvetica","normal");d.setFontSize(10);d.text(pt(`Kode peserta ${m.kode||""}  ·  Tanggal ${m.tanggal||"-"}  ·  iPad ${f._ipad||ipad||"-"}  ·  Dibuat ${today()} ${nowHM()}`),M,y);y+=9;
+  H("Identitas sesi");
+  T({body:[["Kota",m.kota],["Kelompok",m.kelompok],["Fasilitator / pencatat",[m.fasilitator,m.pencatat].filter(Boolean).join(" / ")],["Perangkat",[m.os,m.model].filter(Boolean).join(" ")],["Versi aplikasi",m.versi],["Jam mulai - selesai",m.mulai||m.selesai?(m.mulai||"?")+" - "+(m.selesai||"?"):""],["Cuaca",m.cuaca],["Persetujuan",m.f1==="Ya"?"Sudah":"Belum dicentang"],["Latihan S0",m.latihan==="Ya"?"Selesai":"-"],["Kuesioner akhir (HARUS + NASA-TLX)",m.f5==="Ya"?"Sudah dikirim":"Belum dicentang"],["Persil kunci jawaban",f.persil?.label||"-"],["Cek persiapan",(m.cek||[]).join(", ")]].filter(r=>(on("key")||r[0]!=="Persil kunci jawaban")&&(on("latihan")||r[0]!=="Latihan S0")).map(r=>r.map(pt)),columnStyles:{0:{cellWidth:55,fontStyle:"bold"}}});
+  H("Hasil tugas (F3)");
+  {const K=on("key");const cut=r=>K?r:r.slice(0,8).concat(r.slice(10));
+  T({head:[cut(["Tugas","Stas.","Hasil","Waktu","Target","Ptj.","Salah","SEQ","Cocok","Jawaban peserta","Catatan"])],
+    body:activeTasks().map(([id,nm,sub,tg])=>{const t=(f.tasks||{})[id]||{};const ms=(t.ms||0)+(t.run?Date.now()-t.run:0);return[id+" "+nm,t.st||"",t.hasil||"",ms?fmt(ms):"",tg?fmt(tg*1000):"",t.pet??"",t.hasil||t.err?t.err||0:"",t.seq||"",t.cocok||"",t.jaw||"",[id==="T3"&&(t.konfig||[]).length?"Konfigurasi: "+t.konfig.join(", "):"",t.cat||""].filter(Boolean).join("\n")].map(pt)}).map(cut),
+    styles:{fontSize:7.5,cellPadding:1.3,overflow:"linebreak",valign:"top"},columnStyles:{0:{cellWidth:30},1:{cellWidth:11},2:{cellWidth:10},3:{cellWidth:11},4:{cellWidth:11},5:{cellWidth:12},6:{cellWidth:10},7:{cellWidth:9},...(K?{8:{cellWidth:15},9:{cellWidth:22}}:{})}});}
+  {const rows=[["T8 jarak ke titik acuan",t7.jarak?t7.jarak+" m"+(parseFloat(t7.jarak)<=2?" (berhasil, <= 2 m)":" (> 2 m)"):"-"],["T8 alat ukur",t7.alat],["T9 persona",t9.persona],["T9 keputusan",t9.keputusan],["T9 masalah ditemukan",t9.ditemukan],["T9 dimensi alasan",(t9.dimensi||[]).join(", ")],["T9 alasan (kata peserta)",t9.alasan]].filter(r=>{const a=r[0];if(a.startsWith("T8"))return false;if(!on("task-T9"))return false;if(a==="T9 persona")return on("persona");if(a==="T9 masalah ditemukan")return on("key");return true});
+  if(rows.length){H("Data khusus");T({body:rows.map(r=>r.map(pt)),columnStyles:{0:{cellWidth:55,fontStyle:"bold"}}})}}
+  if(on("kejadian")){H("Kejadian selama sesi");
+  T({head:[["Jam","Tugas","Kejadian","Tindakan"]],body:(f.kej||[]).length?f.kej.map(e=>[e.jam,e.tugas,e.kejadian,e.tindakan].map(pt)):[["-","","Tidak ada kejadian tercatat",""]],columnStyles:{0:{cellWidth:16},1:{cellWidth:16}}});}
+  if(on("perhatian")){H("Perhatian peserta");
+  T({body:[["Angkat pandangan per stasiun",STAS.map(x=>x+": "+((f.glance||{})[x]||0)).join("   ")],["Momen dianggap batas yuridis/penilaian resmi",f.yuridis]].map(r=>r.map(pt)),columnStyles:{0:{cellWidth:55,fontStyle:"bold"}}});}
+  H("Wawancara akhir (F7)");
+  T({head:[["No","Pertanyaan","Catatan jawaban"]],body:QS.map((x,i)=>[String(i+1),x,q["q"+(i+1)]||""]).concat(m.kelompok==="Surveyor berlisensi"||q.qs?[["S",QSURV,q.qs||""]]:[]).map(r=>r.map(pt)),columnStyles:{0:{cellWidth:8},1:{cellWidth:62}}});
+  T({head:[["Temuan terpenting (fasilitator)"]],body:[1,2,3].map(n=>[pt(n+". "+(q["temuan"+n]||""))])});
+  if(q.audio){d.setFontSize(9);d.text(pt("No. file rekaman audio: "+q.audio),M,y);}
+  const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFontSize(8);d.setTextColor(120);d.text(pt(`${m.kode||""} · halaman ${i}/${n}`),W-M,290,{align:"right"});d.setTextColor(0)}
+  return d.output("blob");
+}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-pdf]");if(!b||!S)return;const old=b.textContent;b.textContent="Membuat PDF…";b.disabled=true;
+  try{const blob=await makePDF(S);await save("Observasi_"+S.meta.kode,blob,"application/pdf")}catch(x){note("PDF gagal dibuat: "+(x&&x.message||x)+". Pastikan halaman pernah dibuka saat online.")}
+  b.textContent=old;b.disabled=false});
 $("#dlTask").onclick=()=>save("F3_hasil_tugas",taskCSV(),"text/csv");
 $("#dlSes").onclick=()=>save("F3_F7_sesi",sesCSV(),"text/csv");
 $("#dlJson").onclick=()=>save("F3_F7_cadangan",JSON.stringify({app:"pix2land-f3f7",versi:2,ipad,diekspor:new Date().toString(),ses:store.ses},null,1),"application/json");
@@ -581,7 +666,7 @@ $("#imp").onchange=async e=>{
   for(const f of e.target.files){
     try{const j=JSON.parse(await f.text());const ses=j&&j.ses?j.ses:j;if(!ses||typeof ses!=="object")throw 0;
       if(j.versi!==2&&!Object.values(ses).some(v=>v&&v.f3&&v.f3.t7!==undefined||v&&v.f3&&v.f3.t9!==undefined))throw 0;
-      nF++;for(const k of Object.keys(ses)){if(!/^P\d+$/.test(k))continue;const r=ses[k];const l=store.ses[k]??=blank(k);let ch=false;
+      nF++;for(const k of Object.keys(ses)){if(!/^P\d+$/.test(k))continue;const r=migrate(ses[k]);const l=store.ses[k]??=blank(k);let ch=false;
         for(const part of ["meta","f3","f7"])if(r[part]&&typeof r[part]==="object"&&(r[part]._u||0)>(l[part]?._u||0)){l[part]=JSON.parse(JSON.stringify(r[part]));ch=true;if(db)write(part,k,l[part])}
         if(ch)nS++}
     }catch(x){bad.push(f.name)}
@@ -592,7 +677,7 @@ $("#imp").onchange=async e=>{
 };
 
 /* ---------- sessions ---------- */
-function open(k){if(S&&dirty.size)push();if(!store.ses[k])store.ses[k]=blank(k);store.cur=k;S=store.ses[k];S.f3.kej??=[];S.f3.tasks??={};S.f7??={_u:0};persist();fill(true);dlgClose()}
+function open(k){setTimeout(applyM,0);if(S&&dirty.size)push();if(!store.ses[k])store.ses[k]=blank(k);store.cur=k;S=store.ses[k];S.f3.kej??=[];S.f3.tasks??={};S.f7??={_u:0};persist();fill(true);dlgClose()}
 function dlgOpen(){$("#devSeg").innerHTML=[1,2,3,4,5,6].map(n=>`<button type="button" data-dev="${n}" class="${String(n)===ipad?"on":""}">iPad ${n}</button>`).join("");const ks=Object.keys(store.ses).sort();$("#sesl").innerHTML=ks.map(k=>{const s=store.ses[k];return`<button type="button" data-open="${esc(k)}" class="${k===store.cur?"cur":""}"><b>${esc(k)}</b><small>${esc([s.meta.kelompok,s.meta.kota,s.meta.tanggal].filter(Boolean).join(" · "))}</small></button>`}).join("")||'<p class="hint">Belum ada sesi.</p>';$("#dlg").classList.add("on");setTimeout(()=>$("#newK").focus(),50)}
 function dlgClose(){$("#dlg").classList.remove("on")}
 $("#sesBtn").onclick=dlgOpen;$("#devBtn").onclick=dlgOpen;
@@ -632,6 +717,16 @@ function merge(part,k,data){
 setSync("Offline · tersimpan di iPad ini");
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 
+/* ---------- materi on/off ---------- */
+const MAT=[["latihan","Latihan berpikir bersuara di S0",true],["konfig","T3: centang konfigurasi (jarak render, kepekatan, oklusi)",true],["kejadian","Catatan kejadian",true],["perhatian","Perhatian peserta (angkat pandangan)",false],["persona","Permainan peran / kartu persona T9",false],["key","Kunci jawaban + Cocok/Tidak",false],...TASKS.map(t=>["task-"+t[0],t[0]+" "+t[1],true])];
+let MON={};MAT.forEach(m=>MON[m[0]]=m[2]);try{const old=JSON.parse(localStorage.getItem("pix2land-materi"))||{};if(!old._tv){const o={};for(const k in old){const m=k.match(/^task-(T\d+)$/);o[m&&MAPOLD[m[1]]?"task-"+MAPOLD[m[1]]:k]=old[k]}o._tv=2;Object.assign(MON,o)}else Object.assign(MON,old)}catch(e){}MON._tv=2;
+const on=k=>MON[k]!==false;
+function applyM(){$$("[data-m]").forEach(el=>{const off=el.dataset.m.split(" ").some(k=>!on(k));if(off)el.setAttribute("data-off","x");else el.removeAttribute("data-off")});
+  $("#materi").innerHTML=MAT.map(([k,l])=>`<button type="button" data-mat="${k}" class="${on(k)?"on":""}">${l}</button>`).join("");
+  if(S){refreshDerived()}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mat]");if(!b)return;MON[b.dataset.mat]=!on(b.dataset.mat);try{localStorage.setItem("pix2land-materi",JSON.stringify(MON))}catch(x){}applyM()});
+const activeTasks=()=>TASKS.filter(t=>on("task-"+t[0]));
+
 /* ---------- links ---------- */
 let LINKS={...LINKS0};try{Object.assign(LINKS,JSON.parse(localStorage.getItem("pix2land-links2"))||{})}catch(e){}
 function paintLinks(){$$("[data-link]").forEach(i=>{if(document.activeElement!==i)i.value=LINKS[i.dataset.link]||""});$$("[data-go-link]").forEach(a=>{const u=LINKS[a.dataset.goLink];if(/^https:\/\//.test(u)){a.href=u;a.classList.remove("off")}else{a.removeAttribute("href");a.classList.add("off")}})}
@@ -670,6 +765,7 @@ function renderKeyChips(){const r=curRec();const p=S&&S.f3.persil;$("#persilTxt"
 idb("readonly",st=>st.get("kunci")).then(v=>{if(v&&v.recs){KEY=v;kStatus();renderKeyChips()}}).catch(()=>{});
 kStatus();
 
+applyM();
 /* ---------- start ---------- */
 if(store.cur&&store.ses[store.cur])open(store.cur);else{S=blank("P__");fill(true);dlgOpen()}
 if(!ipad&&!$("#dlg").classList.contains("on"))dlgOpen();
